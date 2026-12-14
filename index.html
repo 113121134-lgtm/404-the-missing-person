@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>♡ 今日也要好好生活 ♡</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #fff0f5;
+  color: #79576b;
+  font-family: sans-serif;
+  text-align: center;
+  padding: 25px 15px;
+}
+
+.box {
+  background: white;
+  max-width: 430px;
+  margin: 30px auto;
+  padding: 28px 20px;
+  border-radius: 22px;
+  box-shadow: 0 5px 20px #e8c8d8;
+}
+
+h1 {
+  color: #e58eae;
+}
+
+p {
+  line-height: 1.9;
+}
+
+button {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin: 12px 0;
+  border: none;
+  border-radius: 18px;
+  background: #f5c1d4;
+  color: #79576b;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #edacc5;
+}
+
+.main {
+  background: #e997b7;
+  color: white;
+}
+
+.mail {
+  text-align: left;
+  background: #fff5f8;
+  border-radius: 15px;
+  padding: 18px;
+  line-height: 2;
+}
+
+#message {
+  margin-top: 20px;
+  padding: 15px;
+  background: #fff5f8;
+  border-radius: 15px;
+  line-height: 1.9;
+  min-height: 55px;
+}
+
+.small {
+  font-size: 12px;
+  color: #b58da3;
+}
+
+.hidden {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 遊戲首頁 -->
+
+<div class="box" id="menu">
+
+  <h1>♡ 今日也要好好生活 ♡</h1>
+
+  <p>歡迎來到你的小小日常！</p>
+  <p>今天也要過得開心喔。</p>
+
+  <button class="main" onclick="startGame()">
+    開始遊戲 ♡
+  </button>
+
+  <button onclick="eatFood()">
+    吃東西 🍰
+  </button>
+
+  <button onclick="goHome()">
+    回家 🏠
+  </button>
+
+  <div id="message">
+    今天想做些什麼呢？
+  </div>
+
+</div>
+
+
+<!-- 遊戲郵件畫面 -->
+
+<div class="box hidden" id="game">
+
+  <h1>♡ 校園郵件 ♡</h1>
+
+  <p class="small">你收到了一封新郵件。</p>
+
+  <div class="mail">
+
+    <b>寄件者：</b>校園事務處<br>
+
+    <b>主旨：</b>關於近日學生失蹤事件
+
+    <hr>
+
+    親愛的同學：
+
+    <p>
+    您好。
+
+    近日，校園內發生了一起學生失蹤事件。
+
+    失蹤者為本校學生，姓名為＿＿＿。
+
+    如果您曾經見過這位學生，
+    或持有任何相關資訊，
+    請盡快與校方聯絡。
+    </p>
+
+    <p>
+    另外，請不要隨意散播未經證實的消息。
+    </p>
+
+    感謝您的配合。
+
+    <p>校園事務處 敬上</p>
+
+  </div>
+
+  <button onclick="eatFood()">吃東西 🍰</button>
+
+  <button onclick="goHome()">回家 🏠</button>
+
+  <div id="message">
+    這封郵件看起來很普通……
+  </div>
+
+</div>
+
+
+<script>
+
+let startCount = 0;
+let foodCount = 0;
+let homeCount = 0;
+
+function startGame() {
+
+  startCount++;
+
+  if (startCount === 1) {
+    document.getElementById("message").textContent =
+      "準備好了嗎？♡";
+  }
+
+  else if (startCount === 2) {
+    document.getElementById("message").textContent =
+      "再確認一次喔！";
+  }
+
+  else {
+    document.getElementById("menu").classList.add("hidden");
+    document.getElementById("game").classList.remove("hidden");
+  }
+
+}
+
+function eatFood() {
+
+  foodCount++;
+
+  let stories = [
+    "今天的點心真好吃！♡",
+    "咦？剛剛是不是有人動過餐具？",
+    "奇怪……怎麼多了一份？",
+    "今天的食物，好像不是原本的味道。",
+    "你還記得剛剛吃了什麼嗎？"
+  ];
+
+  showMessage(stories[(foodCount - 1) % stories.length]);
+
+}
+
+function goHome() {
+
+  homeCount++;
+
+  let stories = [
+    "今天也辛苦了，準備回家吧。♡",
+    "咦？這條路好像走過了。",
+    "你確定這是回家的路嗎？",
+    "奇怪……門牌號碼不太對。",
+    "……你還是先回去吧。"
+  ];
+
+  showMessage(stories[(homeCount - 1) % stories.length]);
+
+}
+
+function showMessage(text) {
+
+  document.getElementById("message").textContent = text;
+
+}
+
+</script>
+
+</body>
+</html>
