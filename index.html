@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>♡ 404 ♡ 找不到的那個人</title>
+
 <style>
 * {
   box-sizing: border-box;
@@ -16,7 +17,7 @@ body {
   min-height: 100vh;
   background: #fff0f5;
   color: #735568;
-  font-family: "Arial", sans-serif;
+  font-family: Arial, sans-serif;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -118,101 +119,62 @@ button:active {
 <body>
 <div id="game">
 
-<!-- 首頁 -->
 <section id="home">
   <h1>♡ 404 ♡</h1>
-  <h2>找不到的那個人</h2>
-  <p>歡迎來到校園日常！</p>
+  <h2 id="subtitle"></h2>
+  <p id="welcome"></p>
 
-  <button onclick="startGame()">開始遊戲 ♡</button>
+  <button id="startButton" onclick="startGame()"></button>
   <button onclick="eatFood()">吃東西 🍰</button>
   <button onclick="goHome()">回家 🏠</button>
 
   <p id="homeMessage"></p>
 </section>
 
-<!-- 郵件列表 -->
 <section id="mailList" class="hidden">
   <h2>📧 校園郵件</h2>
   <div class="mail">
-    <p><b>寄件者：</b>校園事務處</p>
-    <p><b>主旨：</b>關於近日學生失蹤事件</p>
+    <p id="mailSender"></p>
+    <p id="mailSubject"></p>
     <button onclick="openMail()">開啟郵件 ✉️</button>
   </div>
 </section>
 
-<!-- 郵件內容 -->
 <section id="mailContent" class="hidden">
-  <h2>📧 校園事務處</h2>
-  <div class="mail">
-    <p>各位同學您好：</p>
-    <p>近日校園發生學生失蹤事件，請各班同學留意班級名單。</p>
-    <p>如果名單上出現不認識的人，請不要詢問。</p>
-    <p>如有任何異常，請立即通知校園事務處。</p>
-    <p>祝各位學習順利。</p>
-    <p>—— 校園事務處</p>
-  </div>
+  <h2 id="mailTitle"></h2>
+  <div class="mail" id="mailBody"></div>
+
   <button onclick="openNotice()">查看校園公告 📢</button>
   <button class="back" onclick="showPanel('mailList')">返回郵件列表</button>
 </section>
 
-<!-- 校園公告 -->
 <section id="noticeContent" class="hidden">
   <h2>📢 校園公告</h2>
-  <div class="notice">
-    <p><b>學生人數統計</b></p>
-    <p>昨日在校學生人數：404 人。</p>
-    <p>今日在校學生人數：403 人。</p>
-    <p>本次名單沒有任何異動。</p>
-  </div>
+  <div class="notice" id="noticeBody"></div>
 
   <button onclick="openStudents()">查看班級名單 🔍</button>
   <button class="back" onclick="showPanel('mailContent')">返回郵件</button>
 </section>
 
-<!-- 班級名單 -->
 <section id="studentContent" class="hidden">
   <h2>三年二班・學生名單</h2>
   <p class="small">本班學生座位資料</p>
   <div id="studentList"></div>
+
   <button class="back" onclick="showPanel('noticeContent')">返回公告</button>
 </section>
 
-<!-- 23號座位資料 -->
 <section id="studentMessage" class="hidden">
   <h2>學生資料</h2>
-  <div class="record">
-    <p><b>資料讀取失敗。</b></p>
-    <p>座號：23</p>
-    <p>姓名：無法取得</p>
-    <p>狀態：資料不存在</p>
-    <p class="warning">備註：請勿查詢此座號。</p>
-  </div>
+  <div class="record" id="studentBody"></div>
 
   <button onclick="openHistory()">查看歷史紀錄 📁</button>
   <button class="back" onclick="showPanel('studentContent')">返回學生名單</button>
 </section>
 
-<!-- 歷史紀錄 -->
 <section id="historyContent" class="hidden">
   <h2>📁 學生資料異動紀錄</h2>
-
-  <div class="record">
-    <p class="small">紀錄編號：23-404</p>
-    <p><b>座號：23</b></p>
-    <hr>
-
-    <p>12/18　學生資料建立</p>
-    <p>12/19　資料讀取失敗</p>
-    <p>12/20　查無此人</p>
-    <p>12/21　此紀錄不存在</p>
-
-    <hr>
-    <p>最後一筆紀錄的建立者：</p>
-    <p class="warning">目前登入的使用者</p>
-  </div>
-
-  <p class="warning">你確定……這是第一次查看嗎？</p>
+  <div class="record" id="historyBody"></div>
 
   <button class="back" onclick="showPanel('studentMessage')">返回資料頁面</button>
 </section>
@@ -220,6 +182,80 @@ button:active {
 </div>
 
 <script>
+
+/* =================================
+   劇情管理區 STORY
+   以後想修改故事，主要改這裡！
+================================= */
+
+const STORY = {
+
+  // 首頁
+  subtitle: "找不到的那個人",
+  welcome: "歡迎來到校園日常！",
+
+  // 郵件
+  sender: "校園事務處",
+  subject: "關於近日學生失蹤事件",
+  email: [
+    "各位同學您好：",
+    "近日校園發生學生失蹤事件，請各班同學留意班級名單。",
+    "如果名單上出現不認識的人，請不要詢問。",
+    "如有任何異常，請立即通知校園事務處。",
+    "祝各位學習順利。",
+    "—— 校園事務處"
+  ],
+
+  // 校園公告
+  notice: [
+    "學生人數統計",
+    "昨日在校學生人數：404 人。",
+    "今日在校學生人數：403 人。",
+    "本次名單沒有任何異動。"
+  ],
+
+  // 學生資料
+  studentError: [
+    "資料讀取失敗。",
+    "座號：23",
+    "姓名：無法取得",
+    "狀態：資料不存在",
+    "備註：請勿查詢此座號。"
+  ],
+
+  // 歷史紀錄
+  historyTitle: "學生資料異動紀錄",
+  historyNumber: "紀錄編號：23-404",
+  history: [
+    "12/18　學生資料建立",
+    "12/19　資料讀取失敗",
+    "12/20　查無此人",
+    "12/21　此紀錄不存在"
+  ],
+  historyCreator: "目前登入的使用者",
+  historyEnding: "你確定……這是第一次查看嗎？",
+
+  // 首頁互動文字
+  foodMessages: [
+    "今天的蛋糕很好吃！🍰",
+    "嗯？好像有人坐在旁邊……",
+    "剛才那個位置，是空的吧？",
+    "還是先不要想了。"
+  ],
+
+  homeMessages: [
+    "今天也平安回家了！🏠",
+    "走廊的燈怎麼還亮著？",
+    "好像有人在後面叫你。",
+    "……應該是聽錯了。"
+  ]
+};
+
+/* =================================
+   以下是遊戲功能區
+   不需要修改就不用動它
+================================= */
+
 let startCount = 0;
 let foodCount = 0;
 let homeCount = 0;
@@ -255,12 +291,7 @@ function startGame() {
 }
 
 function eatFood() {
-  const messages = [
-    "今天的蛋糕很好吃！🍰",
-    "嗯？好像有人坐在旁邊……",
-    "剛才那個位置，是空的吧？",
-    "還是先不要想了。"
-  ];
+  const messages = STORY.foodMessages;
 
   document.getElementById("homeMessage").textContent =
     messages[foodCount % messages.length];
@@ -269,12 +300,7 @@ function eatFood() {
 }
 
 function goHome() {
-  const messages = [
-    "今天也平安回家了！🏠",
-    "走廊的燈怎麼還亮著？",
-    "好像有人在後面叫你。",
-    "……應該是聽錯了。"
-  ];
+  const messages = STORY.homeMessages;
 
   document.getElementById("homeMessage").textContent =
     messages[homeCount % messages.length];
@@ -298,8 +324,60 @@ function openHistory() {
   showPanel("historyContent");
 }
 
+function openStudentMessage() {
+  showPanel("studentMessage");
+}
+
+/* =================================
+   將 STORY 文字放進畫面
+================================= */
+
+function renderStory() {
+
+  document.getElementById("subtitle").textContent =
+    STORY.subtitle;
+
+  document.getElementById("welcome").textContent =
+    STORY.welcome;
+
+  document.getElementById("mailSender").textContent =
+    "寄件者：" + STORY.sender;
+
+  document.getElementById("mailSubject").textContent =
+    "主旨：" + STORY.subject;
+
+  document.getElementById("mailTitle").textContent =
+    "📧 " + STORY.sender;
+
+  document.getElementById("mailBody").innerHTML =
+    STORY.email.map(text => `<p>${text}</p>`).join("");
+
+  document.getElementById("noticeBody").innerHTML =
+    STORY.notice.map(text => `<p>${text}</p>`).join("");
+
+  document.getElementById("studentBody").innerHTML =
+    STORY.studentError.map(text => `<p>${text}</p>`).join("");
+
+  document.getElementById("historyBody").innerHTML = `
+    <p class="small">${STORY.historyNumber}</p>
+    <p><b>座號：23</b></p>
+    <hr>
+    ${STORY.history.map(text => `<p>${text}</p>`).join("")}
+    <hr>
+    <p>最後一筆紀錄的建立者：</p>
+    <p class="warning">${STORY.historyCreator}</p>
+    <p class="warning">${STORY.historyEnding}</p>
+  `;
+}
+
+/* =================================
+   建立學生名單
+================================= */
+
 function buildStudents() {
+
   const list = document.getElementById("studentList");
+
   const names = [
     "林○○", "陳○○", "王○○", "張○○",
     "林○○", "陳○○", "王○○", "張○○",
@@ -312,13 +390,19 @@ function buildStudents() {
   list.innerHTML = "";
 
   for (let i = 1; i <= 23; i++) {
+
     const seat = document.createElement("div");
     seat.className = "student";
 
     if (i === 23) {
       seat.classList.add("missing");
-      seat.innerHTML =
-        '<button onclick="openStudentMessage()">23 號｜資料異常</button>';
+
+      const button = document.createElement("button");
+      button.textContent = "23 號｜資料異常";
+      button.onclick = openStudentMessage;
+
+      seat.appendChild(button);
+
     } else {
       seat.textContent = i + " 號｜" + names[i - 1];
     }
@@ -327,12 +411,13 @@ function buildStudents() {
   }
 }
 
-function openStudentMessage() {
-  showPanel("studentMessage");
-}
+/* =================================
+   初始化
+================================= */
 
+renderStory();
 buildStudents();
-</script>
 
+</script>
 </body>
 </html>
