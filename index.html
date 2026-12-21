@@ -5,8 +5,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>404：找不到的那個人</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -25,8 +28,15 @@ body {
   box-shadow: 0 5px 20px #e9cbd8;
 }
 
-h1 { text-align: center; color: #d77da4; }
-.subtitle { text-align: center; font-size: 13px; }
+h1 {
+  text-align: center;
+  color: #d77da4;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 13px;
+}
 
 button {
   width: 100%;
@@ -40,7 +50,9 @@ button {
   cursor: pointer;
 }
 
-button:active { background: #eeb1cb; }
+button:active {
+  background: #eeb1cb;
+}
 
 .panel {
   background: #fff0f6;
@@ -50,7 +62,9 @@ button:active { background: #eeb1cb; }
   line-height: 1.8;
 }
 
-.hidden { display: none; }
+.hidden {
+  display: none;
+}
 
 .mail {
   background: white;
@@ -61,9 +75,14 @@ button:active { background: #eeb1cb; }
   cursor: pointer;
 }
 
-.small { font-size: 12px; color: #ae8a9c; }
+.small {
+  font-size: 12px;
+  color: #ae8a9c;
+}
 
-.back { background: #eee1e8; }
+.back {
+  background: #eee1e8;
+}
 
 .notice {
   background: white;
@@ -82,149 +101,289 @@ button:active { background: #eeb1cb; }
 </head>
 
 <body>
+
 <div class="container">
 
 <h1>♡ 404 ♡</h1>
 <p class="subtitle">找不到的那個人</p>
 
+<!-- 首頁 -->
+
 <div id="home">
-  <p style="text-align:center;">今天也是平凡的一天呢！</p>
-  <button onclick="startGame()">開始遊戲 ♡</button>
-  <button onclick="eatFood()">吃東西 🍰</button>
-  <button onclick="goHome()">回家 🏠</button>
-  <div class="panel" id="homeMessage">歡迎來到遊戲！</div>
-</div>
 
-<div id="game" class="hidden">
-  <h2>📩 校園郵件</h2>
-  <p class="small">收件匣 · 1 封未讀郵件</p>
+  <p style="text-align:center;">
+    今天也是平凡的一天呢！
+  </p>
 
-  <div class="mail" onclick="openMail()">
-    <strong>校園事務處</strong>
-    <p>關於近日學生失蹤事件</p>
-    <span class="small">今天 08:42 · 未讀</span>
+  <button onclick="startGame()">
+    開始遊戲 ♡
+  </button>
+
+  <button onclick="eatFood()">
+    吃東西 🍰
+  </button>
+
+  <button onclick="goHome()">
+    回家 🏠
+  </button>
+
+  <div class="panel" id="homeMessage">
+    歡迎來到遊戲！
   </div>
 
+</div>
+
+
+<!-- 遊戲畫面 -->
+
+<div id="game" class="hidden">
+
+  <h2>📩 校園郵件</h2>
+
+  <p class="small">
+    收件匣 · 1 封未讀郵件
+  </p>
+
+  <div class="mail" onclick="openMail()">
+
+    <strong>校園事務處</strong>
+
+    <p>關於近日學生失蹤事件</p>
+
+    <span class="small">
+      今天 08:42 · 未讀
+    </span>
+
+  </div>
+
+
+  <!-- 郵件內容 -->
+
   <div id="mailContent" class="panel hidden">
+
     <h3>關於近日學生失蹤事件</h3>
-    <p class="small">寄件者：校園事務處</p>
+
+    <p class="small">
+      寄件者：校園事務處
+    </p>
+
     <hr>
 
     親愛的同學：
 
-    <p>近日校園內發生了一起學生失蹤事件。</p>
+    <p>
+      近日校園內發生了一起學生失蹤事件。
+    </p>
 
-    <p>請各位同學留意校園公告，並避免散播未經證實的消息。</p>
+    <p>
+      請各位同學留意校園公告，
+      並避免散播未經證實的消息。
+    </p>
 
-    <p>另外，請確認自己的班級名單。</p>
+    <p>
+      另外，請確認自己的班級名單。
+    </p>
 
-    <p><strong>如果名單上出現不認識的人，請不要詢問。</strong></p>
+    <p>
+      <strong>
+        如果名單上出現不認識的人，請不要詢問。
+      </strong>
+    </p>
 
-    <p>校園事務處 敬上</p>
+    <p>
+      校園事務處 敬上
+    </p>
 
-    <button onclick="openNotice()">查看校園公告 📋</button>
-    <button class="back" onclick="closeMail()">返回收件匣</button>
+    <button onclick="openNotice()">
+      查看校園公告 📋
+    </button>
+
+    <button class="back" onclick="closeMail()">
+      返回收件匣
+    </button>
+
   </div>
+
+
+  <!-- 公告內容 -->
 
   <div id="noticeContent" class="panel hidden">
+
     <h3>📋 校園公告</h3>
-    <p class="small">最新公告 · 今天 09:15</p>
+
+    <p class="small">
+      最新公告 · 今天 09:15
+    </p>
 
     <div class="notice">
+
       <h3>學生名單更新通知</h3>
 
-      <p>本校已完成本週學生名單更新。</p>
+      <p>
+        本校已完成本週學生名單更新。
+      </p>
 
-      <p>請同學確認自己的資料。</p>
+      <p>
+        請同學確認自己的資料。
+      </p>
+
       <hr>
-<p>昨日在校學生人數：404 人。</p>
 
-<p class="strange">今日在校學生人數：403 人。</p>
+      <p>
+        昨日在校學生人數：404 人。
+      </p>
 
-<p>本次名單沒有任何異動。</p>
+      <p class="strange">
+        今日在校學生人數：403 人。
+      </p>
 
-      <p class="small">校園事務處 敬上</p>
+      <p>
+        本次名單沒有任何異動。
+      </p>
+
+      <p class="small">
+        校園事務處 敬上
+      </p>
+
     </div>
 
-    <button class="back" onclick="closeNotice()">返回郵件</button>
+    <button class="back" onclick="closeNotice()">
+      返回郵件
+    </button>
+
   </div>
+
 
   <div class="panel" id="gameMessage">
     你收到了一封新的郵件。
   </div>
+
 </div>
 
 </div>
+
 
 <script>
+
 let startCount = 0;
 let foodCount = 0;
 let homeCount = 0;
 
+
 function startGame() {
+
   startCount++;
 
   if (startCount === 1) {
+
     document.getElementById("homeMessage").innerText =
       "準備好了嗎？♡";
+
   } else if (startCount === 2) {
+
     document.getElementById("homeMessage").innerText =
       "再確認一次喔！";
+
   } else {
+
     document.getElementById("home").classList.add("hidden");
+
     document.getElementById("game").classList.remove("hidden");
+
   }
+
 }
+
 
 function eatFood() {
+
   foodCount++;
+
   const messages = [
+
     "今天的點心真好吃！♡",
+
     "咦？剛剛是不是有人動過餐具？",
+
     "奇怪……怎麼多了一份？",
+
     "今天的食物，好像不是原本的味道。",
+
     "你還記得剛剛吃了什麼嗎？"
+
   ];
+
   document.getElementById("homeMessage").innerText =
     messages[(foodCount - 1) % messages.length];
+
 }
+
 
 function goHome() {
+
   homeCount++;
+
   const messages = [
+
     "今天也辛苦了，準備回家吧。♡",
+
     "咦？這條路好像走過了。",
+
     "你確定這是回家的路嗎？",
+
     "奇怪……門牌號碼不太對。",
+
     "……你還是先回去吧。"
+
   ];
+
   document.getElementById("homeMessage").innerText =
     messages[(homeCount - 1) % messages.length];
+
 }
+
 
 function openMail() {
+
   document.getElementById("mailContent").classList.remove("hidden");
+
   document.getElementById("noticeContent").classList.add("hidden");
+
   document.getElementById("gameMessage").innerText =
     "郵件已開啟。";
+
 }
+
 
 function closeMail() {
+
   document.getElementById("mailContent").classList.add("hidden");
+
   document.getElementById("noticeContent").classList.add("hidden");
+
 }
+
 
 function openNotice() {
+
   document.getElementById("mailContent").classList.add("hidden");
+
   document.getElementById("noticeContent").classList.remove("hidden");
+
   document.getElementById("gameMessage").innerText =
     "你發現了一份新的公告。";
+
 }
 
+
 function closeNotice() {
+
   document.getElementById("noticeContent").classList.add("hidden");
+
   document.getElementById("mailContent").classList.remove("hidden");
+
 }
+
 </script>
 
 </body>
