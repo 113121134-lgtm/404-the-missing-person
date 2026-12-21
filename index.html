@@ -80,7 +80,7 @@ button:active {
   display: none !important;
 }
 
-.mail, .notice, .record {
+.mail, .notice, .record, .profile-card {
   background: #fff1f6;
   border: 1px solid #f0ccdc;
   border-radius: 15px;
@@ -124,6 +124,36 @@ button:active {
   color: #ad91a1;
   font-size: 12px;
 }
+
+.progress-track {
+  width: 100%;
+  height: 14px;
+  background: #f4dce7;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: #d77da6;
+  border-radius: 20px;
+  transition: width 0.3s;
+}
+
+.clue {
+  padding: 10px;
+  margin: 8px 0;
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid #f0ccdc;
+}
+
+.clue.found {
+  background: #f8e1eb;
+}
+
 </style>
 </head>
 
@@ -156,10 +186,34 @@ button:active {
   <p id="welcomePlayer"></p>
 
   <button onclick="startGame()">開始遊戲 ♡</button>
+  <button onclick="openProfile()">我的個人資料 👤</button>
   <button onclick="eatFood()">吃東西 🍰</button>
   <button onclick="goHome()">回家 🏠</button>
 
   <p id="homeMessage"></p>
+</section>
+
+<!-- 玩家個人資料 -->
+<section id="profileContent" class="hidden">
+  <h2>👤 玩家個人資料</h2>
+
+  <div class="profile-card">
+    <p class="small">玩家名稱</p>
+    <h2 id="profileName"></h2>
+
+    <hr>
+
+    <p><b>探索進度</b></p>
+    <div class="progress-track">
+      <div id="progressFill" class="progress-fill"></div>
+    </div>
+    <p id="progressText"></p>
+
+    <p><b>已發現線索</b></p>
+    <div id="clueList"></div>
+  </div>
+
+  <button class="back" onclick="showPanel('home')">返回首頁</button>
 </section>
 
 <!-- 郵件列表 -->
@@ -170,6 +224,7 @@ button:active {
     <p id="mailSubject"></p>
     <button onclick="openMail()">開啟郵件 ✉️</button>
   </div>
+  <button class="back" onclick="showPanel('home')">返回首頁</button>
 </section>
 
 <!-- 郵件內容 -->
@@ -280,17 +335,26 @@ const STORY = {
     "好像有人在後面叫你。",
     "……應該是聽錯了。"
   ]
+
 };
 
 
 /* =================================
-   遊戲資料
+   玩家與遊戲資料
 ================================= */
 
 let playerName = "";
 let startCount = 0;
 let foodCount = 0;
 let homeCount = 0;
+
+const clues = [
+  { id: "email", name: "校園失蹤通知", found: false },
+  { id: "notice", name: "學生人數異常", found: false },
+  { id: "students", name: "三年二班學生名單", found: false },
+  { id: "seat23", name: "23 號座位資料", found: false },
+  { id: "history", name: "23 號歷史紀錄", found: false }
+];
 
 
 /* =================================
@@ -302,6 +366,7 @@ function showPanel(id) {
   const panels = [
     "nameSetup",
     "home",
+    "profileContent",
     "mailList",
     "mailContent",
     "noticeContent",
@@ -319,7 +384,21 @@ function showPanel(id) {
 
 
 /* =================================
-   玩家名稱設定
+   線索系統
+================================= */
+
+function discoverClue(id) {
+
+  const clue = clues.find(item => item.id === id);
+
+  if (clue) {
+    clue.found = true;
+  }
+}
+
+
+/* =================================
+   玩家名稱
 ================================= */
 
 function confirmName() {
@@ -381,24 +460,94 @@ function goHome() {
 
 
 /* =================================
+   個人資料頁面
+================================= */
+
+function openProfile() {
+
+  renderProfile();
+  showPanel("profileContent");
+
+}
+
+function renderProfile() {
+
+  document.getElementById("profileName").textContent =
+    playerName;
+
+  const foundCount = clues.filter(item => item.found).length;
+  const totalCount = clues.length;
+
+  const percentage = Math.round(
+    foundCount / totalCount * 100
+  );
+
+  document.getElementById("progressFill").style.width =
+    percentage + "%";
+
+  document.getElementById("progressText").textContent =
+    foundCount + " / " + totalCount +
+    " 項線索（" + percentage + "%）";
+
+  const clueList = document.getElementById("clueList");
+  clueList.innerHTML = "";
+
+  clues.forEach(clue => {
+
+    const item = document.createElement("div");
+    item.className = "clue";
+
+    if (clue.found) {
+      item.classList.add("found");
+      item.textContent = "✓ " + clue.name;
+    } else {
+      item.textContent = "🔒 尚未發現的線索";
+    }
+
+    clueList.appendChild(item);
+
+  });
+}
+
+
+/* =================================
    郵件與公告
 ================================= */
 
 function openMail() {
+
+  discoverClue("email");
   showPanel("mailContent");
+
 }
 
 function openNotice() {
+
+  discoverClue("notice");
   showPanel("noticeContent");
+
 }
 
 function openStudents() {
+
+  discoverClue("students");
   showPanel("studentContent");
+
+}
+
+function openStudentMessage() {
+
+  discoverClue("seat23");
+  showPanel("studentMessage");
+
 }
 
 function openHistory() {
+
+  discoverClue("history");
   renderHistory();
   showPanel("historyContent");
+
 }
 
 
@@ -446,6 +595,7 @@ function renderStory() {
     p.textContent = text;
     document.getElementById("studentBody").appendChild(p);
   });
+
 }
 
 
@@ -490,6 +640,7 @@ function renderHistory() {
   ending.className = "warning";
   ending.textContent = STORY.historyEnding;
   body.appendChild(ending);
+
 }
 
 
@@ -523,14 +674,14 @@ function buildStudents() {
 
       const button = document.createElement("button");
       button.textContent = "23 號｜資料異常";
-      button.onclick = function() {
-        showPanel("studentMessage");
-      };
+      button.onclick = openStudentMessage;
 
       seat.appendChild(button);
 
     } else {
+
       seat.textContent = i + " 號｜" + names[i - 1];
+
     }
 
     list.appendChild(seat);
