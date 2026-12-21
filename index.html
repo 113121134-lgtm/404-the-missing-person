@@ -48,6 +48,17 @@ p {
   line-height: 1.8;
 }
 
+input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #edc6d8;
+  border-radius: 12px;
+  background: #fff;
+  color: #735568;
+  font-size: 16px;
+  margin: 10px 0;
+}
+
 button {
   display: block;
   width: 100%;
@@ -119,18 +130,39 @@ button:active {
 <body>
 <div id="game">
 
-<section id="home">
+<!-- 玩家名稱設定 -->
+<section id="nameSetup">
+  <h1>♡ 404 ♡</h1>
+  <h2>歡迎來到校園</h2>
+  <p>在開始之前，請先輸入你的名字。</p>
+
+  <input
+    id="playerNameInput"
+    type="text"
+    maxlength="20"
+    placeholder="請輸入玩家名稱"
+    autocomplete="off"
+  >
+
+  <button onclick="confirmName()">確認名稱 ♡</button>
+  <p class="small">請輸入你想在遊戲中使用的名稱。</p>
+</section>
+
+<!-- 首頁 -->
+<section id="home" class="hidden">
   <h1>♡ 404 ♡</h1>
   <h2 id="subtitle"></h2>
   <p id="welcome"></p>
+  <p id="welcomePlayer"></p>
 
-  <button id="startButton" onclick="startGame()"></button>
+  <button onclick="startGame()">開始遊戲 ♡</button>
   <button onclick="eatFood()">吃東西 🍰</button>
   <button onclick="goHome()">回家 🏠</button>
 
   <p id="homeMessage"></p>
 </section>
 
+<!-- 郵件列表 -->
 <section id="mailList" class="hidden">
   <h2>📧 校園郵件</h2>
   <div class="mail">
@@ -140,6 +172,7 @@ button:active {
   </div>
 </section>
 
+<!-- 郵件內容 -->
 <section id="mailContent" class="hidden">
   <h2 id="mailTitle"></h2>
   <div class="mail" id="mailBody"></div>
@@ -148,6 +181,7 @@ button:active {
   <button class="back" onclick="showPanel('mailList')">返回郵件列表</button>
 </section>
 
+<!-- 校園公告 -->
 <section id="noticeContent" class="hidden">
   <h2>📢 校園公告</h2>
   <div class="notice" id="noticeBody"></div>
@@ -156,6 +190,7 @@ button:active {
   <button class="back" onclick="showPanel('mailContent')">返回郵件</button>
 </section>
 
+<!-- 班級名單 -->
 <section id="studentContent" class="hidden">
   <h2>三年二班・學生名單</h2>
   <p class="small">本班學生座位資料</p>
@@ -164,6 +199,7 @@ button:active {
   <button class="back" onclick="showPanel('noticeContent')">返回公告</button>
 </section>
 
+<!-- 23號座位資料 -->
 <section id="studentMessage" class="hidden">
   <h2>學生資料</h2>
   <div class="record" id="studentBody"></div>
@@ -172,6 +208,7 @@ button:active {
   <button class="back" onclick="showPanel('studentContent')">返回學生名單</button>
 </section>
 
+<!-- 歷史紀錄 -->
 <section id="historyContent" class="hidden">
   <h2>📁 學生資料異動紀錄</h2>
   <div class="record" id="historyBody"></div>
@@ -185,18 +222,16 @@ button:active {
 
 /* =================================
    劇情管理區 STORY
-   以後想修改故事，主要改這裡！
 ================================= */
 
 const STORY = {
 
-  // 首頁
   subtitle: "找不到的那個人",
   welcome: "歡迎來到校園日常！",
 
-  // 郵件
   sender: "校園事務處",
   subject: "關於近日學生失蹤事件",
+
   email: [
     "各位同學您好：",
     "近日校園發生學生失蹤事件，請各班同學留意班級名單。",
@@ -206,7 +241,6 @@ const STORY = {
     "—— 校園事務處"
   ],
 
-  // 校園公告
   notice: [
     "學生人數統計",
     "昨日在校學生人數：404 人。",
@@ -214,7 +248,6 @@ const STORY = {
     "本次名單沒有任何異動。"
   ],
 
-  // 學生資料
   studentError: [
     "資料讀取失敗。",
     "座號：23",
@@ -223,19 +256,17 @@ const STORY = {
     "備註：請勿查詢此座號。"
   ],
 
-  // 歷史紀錄
-  historyTitle: "學生資料異動紀錄",
   historyNumber: "紀錄編號：23-404",
+
   history: [
     "12/18　學生資料建立",
     "12/19　資料讀取失敗",
     "12/20　查無此人",
     "12/21　此紀錄不存在"
   ],
-  historyCreator: "目前登入的使用者",
+
   historyEnding: "你確定……這是第一次查看嗎？",
 
-  // 首頁互動文字
   foodMessages: [
     "今天的蛋糕很好吃！🍰",
     "嗯？好像有人坐在旁邊……",
@@ -251,17 +282,25 @@ const STORY = {
   ]
 };
 
+
 /* =================================
-   以下是遊戲功能區
-   不需要修改就不用動它
+   遊戲資料
 ================================= */
 
+let playerName = "";
 let startCount = 0;
 let foodCount = 0;
 let homeCount = 0;
 
+
+/* =================================
+   畫面切換
+================================= */
+
 function showPanel(id) {
+
   const panels = [
+    "nameSetup",
     "home",
     "mailList",
     "mailContent",
@@ -278,7 +317,37 @@ function showPanel(id) {
   document.getElementById(id).classList.remove("hidden");
 }
 
+
+/* =================================
+   玩家名稱設定
+================================= */
+
+function confirmName() {
+
+  const input = document.getElementById("playerNameInput");
+  const name = input.value.trim();
+
+  if (name === "") {
+    alert("請先輸入玩家名稱！");
+    input.focus();
+    return;
+  }
+
+  playerName = name;
+
+  document.getElementById("welcomePlayer").textContent =
+    "玩家：" + playerName;
+
+  showPanel("home");
+}
+
+
+/* =================================
+   首頁功能
+================================= */
+
 function startGame() {
+
   startCount++;
 
   if (startCount === 1) {
@@ -291,6 +360,7 @@ function startGame() {
 }
 
 function eatFood() {
+
   const messages = STORY.foodMessages;
 
   document.getElementById("homeMessage").textContent =
@@ -300,6 +370,7 @@ function eatFood() {
 }
 
 function goHome() {
+
   const messages = STORY.homeMessages;
 
   document.getElementById("homeMessage").textContent =
@@ -307,6 +378,11 @@ function goHome() {
 
   homeCount++;
 }
+
+
+/* =================================
+   郵件與公告
+================================= */
 
 function openMail() {
   showPanel("mailContent");
@@ -321,15 +397,13 @@ function openStudents() {
 }
 
 function openHistory() {
+  renderHistory();
   showPanel("historyContent");
 }
 
-function openStudentMessage() {
-  showPanel("studentMessage");
-}
 
 /* =================================
-   將 STORY 文字放進畫面
+   故事文字顯示
 ================================= */
 
 function renderStory() {
@@ -349,26 +423,75 @@ function renderStory() {
   document.getElementById("mailTitle").textContent =
     "📧 " + STORY.sender;
 
-  document.getElementById("mailBody").innerHTML =
-    STORY.email.map(text => `<p>${text}</p>`).join("");
+  document.getElementById("mailBody").replaceChildren();
 
-  document.getElementById("noticeBody").innerHTML =
-    STORY.notice.map(text => `<p>${text}</p>`).join("");
+  STORY.email.forEach(text => {
+    const p = document.createElement("p");
+    p.textContent = text;
+    document.getElementById("mailBody").appendChild(p);
+  });
 
-  document.getElementById("studentBody").innerHTML =
-    STORY.studentError.map(text => `<p>${text}</p>`).join("");
+  document.getElementById("noticeBody").replaceChildren();
 
-  document.getElementById("historyBody").innerHTML = `
-    <p class="small">${STORY.historyNumber}</p>
-    <p><b>座號：23</b></p>
-    <hr>
-    ${STORY.history.map(text => `<p>${text}</p>`).join("")}
-    <hr>
-    <p>最後一筆紀錄的建立者：</p>
-    <p class="warning">${STORY.historyCreator}</p>
-    <p class="warning">${STORY.historyEnding}</p>
-  `;
+  STORY.notice.forEach(text => {
+    const p = document.createElement("p");
+    p.textContent = text;
+    document.getElementById("noticeBody").appendChild(p);
+  });
+
+  document.getElementById("studentBody").replaceChildren();
+
+  STORY.studentError.forEach(text => {
+    const p = document.createElement("p");
+    p.textContent = text;
+    document.getElementById("studentBody").appendChild(p);
+  });
 }
+
+
+/* =================================
+   歷史紀錄
+================================= */
+
+function renderHistory() {
+
+  const body = document.getElementById("historyBody");
+  body.replaceChildren();
+
+  const number = document.createElement("p");
+  number.className = "small";
+  number.textContent = STORY.historyNumber;
+  body.appendChild(number);
+
+  const seat = document.createElement("p");
+  seat.textContent = "座號：23";
+  body.appendChild(seat);
+
+  body.appendChild(document.createElement("hr"));
+
+  STORY.history.forEach(text => {
+    const p = document.createElement("p");
+    p.textContent = text;
+    body.appendChild(p);
+  });
+
+  body.appendChild(document.createElement("hr"));
+
+  const creator = document.createElement("p");
+  creator.textContent = "最後一筆紀錄的建立者：";
+  body.appendChild(creator);
+
+  const name = document.createElement("p");
+  name.className = "warning";
+  name.textContent = playerName;
+  body.appendChild(name);
+
+  const ending = document.createElement("p");
+  ending.className = "warning";
+  ending.textContent = STORY.historyEnding;
+  body.appendChild(ending);
+}
+
 
 /* =================================
    建立學生名單
@@ -395,11 +518,14 @@ function buildStudents() {
     seat.className = "student";
 
     if (i === 23) {
+
       seat.classList.add("missing");
 
       const button = document.createElement("button");
       button.textContent = "23 號｜資料異常";
-      button.onclick = openStudentMessage;
+      button.onclick = function() {
+        showPanel("studentMessage");
+      };
 
       seat.appendChild(button);
 
@@ -410,6 +536,7 @@ function buildStudents() {
     list.appendChild(seat);
   }
 }
+
 
 /* =================================
    初始化
