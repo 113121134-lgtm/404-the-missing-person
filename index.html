@@ -4,332 +4,334 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>404：找不到的那個人</title>
-
+<title>♡ 404 ♡ 找不到的那個人</title>
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
-  padding: 24px 14px;
-  background: #ffeaf2;
+  padding: 20px;
+  min-height: 100vh;
+  background: #fff0f5;
   color: #735568;
-  font-family: Arial, sans-serif;
+  font-family: "Arial", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
-.container {
-  max-width: 520px;
-  margin: 30px auto;
-  background: #fffafd;
-  padding: 24px;
+#game {
+  width: 100%;
+  max-width: 480px;
+  background: #fffafc;
+  border: 2px solid #f3c9dc;
   border-radius: 24px;
-  box-shadow: 0 5px 20px #e9cbd8;
+  padding: 24px 18px;
+  box-shadow: 0 5px 20px #eac5d5;
+  text-align: center;
 }
 
 h1 {
-  text-align: center;
-  color: #d77da4;
+  color: #d77da6;
+  font-size: 32px;
 }
 
-.subtitle {
-  text-align: center;
-  font-size: 13px;
+h2 {
+  color: #c77b9d;
+  font-size: 21px;
 }
 
-button {
-  width: 100%;
-  padding: 14px;
-  margin: 7px 0;
-  border: none;
-  border-radius: 14px;
-  background: #f7c9dc;
-  color: #75485e;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-button:active { background: #eeb1cb; }
-
-.panel {
-  background: #fff0f6;
-  border-radius: 16px;
-  padding: 16px;
-  margin-top: 15px;
+p {
   line-height: 1.8;
 }
 
-.hidden { display: none; }
-
-.mail {
-  background: white;
-  border: 1px solid #f0d5e1;
-  border-radius: 14px;
-  padding: 15px;
-  margin-top: 12px;
+button {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+  padding: 13px;
+  border: none;
+  border-radius: 15px;
+  background: #f7d5e4;
+  color: #735568;
+  font-size: 15px;
   cursor: pointer;
 }
 
-.small {
-  font-size: 12px;
-  color: #ae8a9c;
+button:active {
+  background: #edbfd3;
 }
 
-.back { background: #eee1e8; }
-
-.notice {
-  background: white;
-  border: 1px solid #efd5e0;
-  border-radius: 14px;
-  padding: 16px;
-  margin-top: 12px;
-  line-height: 1.9;
+.hidden {
+  display: none !important;
 }
 
-.strange {
-  color: #bd527f;
-  font-weight: bold;
+.mail, .notice, .record {
+  background: #fff1f6;
+  border: 1px solid #f0ccdc;
+  border-radius: 15px;
+  padding: 15px;
+  margin: 14px 0;
+  text-align: left;
+  line-height: 1.8;
+}
+
+.back {
+  background: #eee5eb;
 }
 
 .student {
-  background: white;
-  border: 1px solid #efd5e0;
-  border-radius: 12px;
-  padding: 12px;
-  margin: 8px 0;
-  line-height: 1.5;
+  display: inline-block;
+  width: 45%;
+  margin: 5px 2%;
+  padding: 10px 4px;
+  border-radius: 10px;
+  background: #f8e1eb;
+  font-size: 13px;
+}
+
+.student.missing {
+  background: #f5c5d5;
+  border: 1px dashed #c77b9d;
 }
 
 .student button {
   margin: 0;
-  background: #fff0f6;
-  text-align: left;
+  padding: 9px 3px;
+  font-size: 13px;
 }
 
-.student button:disabled {
-  opacity: 1;
-  color: #735568;
+.warning {
+  color: #c05d80;
+  font-weight: bold;
 }
 
-.missing {
-  border: 1px dashed #d77da4;
-  background: #fff0f6;
+.small {
+  color: #ad91a1;
+  font-size: 12px;
 }
 </style>
 </head>
 
 <body>
+<div id="game">
 
-<div class="container">
+<!-- 首頁 -->
+<section id="home">
+  <h1>♡ 404 ♡</h1>
+  <h2>找不到的那個人</h2>
+  <p>歡迎來到校園日常！</p>
 
-<h1>♡ 404 ♡</h1>
-<p class="subtitle">找不到的那個人</p>
-
-<div id="home">
-  <p style="text-align:center;">今天也是平凡的一天呢！</p>
   <button onclick="startGame()">開始遊戲 ♡</button>
   <button onclick="eatFood()">吃東西 🍰</button>
   <button onclick="goHome()">回家 🏠</button>
-  <div class="panel" id="homeMessage">歡迎來到遊戲！</div>
-</div>
 
-<div id="game" class="hidden">
+  <p id="homeMessage"></p>
+</section>
 
-  <h2>📩 校園郵件</h2>
-  <p class="small">收件匣 · 1 封未讀郵件</p>
+<!-- 郵件列表 -->
+<section id="mailList" class="hidden">
+  <h2>📧 校園郵件</h2>
+  <div class="mail">
+    <p><b>寄件者：</b>校園事務處</p>
+    <p><b>主旨：</b>關於近日學生失蹤事件</p>
+    <button onclick="openMail()">開啟郵件 ✉️</button>
+  </div>
+</section>
 
-  <div class="mail" onclick="openMail()">
-    <strong>校園事務處</strong>
-    <p>關於近日學生失蹤事件</p>
-    <span class="small">今天 08:42 · 未讀</span>
+<!-- 郵件內容 -->
+<section id="mailContent" class="hidden">
+  <h2>📧 校園事務處</h2>
+  <div class="mail">
+    <p>各位同學您好：</p>
+    <p>近日校園發生學生失蹤事件，請各班同學留意班級名單。</p>
+    <p>如果名單上出現不認識的人，請不要詢問。</p>
+    <p>如有任何異常，請立即通知校園事務處。</p>
+    <p>祝各位學習順利。</p>
+    <p>—— 校園事務處</p>
+  </div>
+  <button onclick="openNotice()">查看校園公告 📢</button>
+  <button class="back" onclick="showPanel('mailList')">返回郵件列表</button>
+</section>
+
+<!-- 校園公告 -->
+<section id="noticeContent" class="hidden">
+  <h2>📢 校園公告</h2>
+  <div class="notice">
+    <p><b>學生人數統計</b></p>
+    <p>昨日在校學生人數：404 人。</p>
+    <p>今日在校學生人數：403 人。</p>
+    <p>本次名單沒有任何異動。</p>
   </div>
 
-  <div id="mailContent" class="panel hidden">
-    <h3>關於近日學生失蹤事件</h3>
-    <p class="small">寄件者：校園事務處</p>
+  <button onclick="openStudents()">查看班級名單 🔍</button>
+  <button class="back" onclick="showPanel('mailContent')">返回郵件</button>
+</section>
+
+<!-- 班級名單 -->
+<section id="studentContent" class="hidden">
+  <h2>三年二班・學生名單</h2>
+  <p class="small">本班學生座位資料</p>
+  <div id="studentList"></div>
+  <button class="back" onclick="showPanel('noticeContent')">返回公告</button>
+</section>
+
+<!-- 23號座位資料 -->
+<section id="studentMessage" class="hidden">
+  <h2>學生資料</h2>
+  <div class="record">
+    <p><b>資料讀取失敗。</b></p>
+    <p>座號：23</p>
+    <p>姓名：無法取得</p>
+    <p>狀態：資料不存在</p>
+    <p class="warning">備註：請勿查詢此座號。</p>
+  </div>
+
+  <button onclick="openHistory()">查看歷史紀錄 📁</button>
+  <button class="back" onclick="showPanel('studentContent')">返回學生名單</button>
+</section>
+
+<!-- 歷史紀錄 -->
+<section id="historyContent" class="hidden">
+  <h2>📁 學生資料異動紀錄</h2>
+
+  <div class="record">
+    <p class="small">紀錄編號：23-404</p>
+    <p><b>座號：23</b></p>
     <hr>
 
-    親愛的同學：
+    <p>12/18　學生資料建立</p>
+    <p>12/19　資料讀取失敗</p>
+    <p>12/20　查無此人</p>
+    <p>12/21　此紀錄不存在</p>
 
-    <p>近日校園內發生了一起學生失蹤事件。</p>
-    <p>請各位同學留意校園公告，並避免散播未經證實的消息。</p>
-    <p>另外，請確認自己的班級名單。</p>
-    <p><strong>如果名單上出現不認識的人，請不要詢問。</strong></p>
-    <p>校園事務處 敬上</p>
-
-    <button onclick="openNotice()">查看校園公告 📋</button>
-    <button class="back" onclick="closeMail()">返回收件匣</button>
+    <hr>
+    <p>最後一筆紀錄的建立者：</p>
+    <p class="warning">目前登入的使用者</p>
   </div>
 
-  <div id="noticeContent" class="panel hidden">
-    <h3>📋 校園公告</h3>
-    <p class="small">最新公告 · 今天 09:15</p>
+  <p class="warning">你確定……這是第一次查看嗎？</p>
 
-    <div class="notice">
-      <h3>學生名單更新通知</h3>
-      <p>本校已完成本週學生名單更新。</p>
-      <p>請同學確認自己的資料。</p>
-      <hr>
-      <p>昨日在校學生人數：404 人。</p>
-      <p class="strange">今日在校學生人數：403 人。</p>
-      <p>本次名單沒有任何異動。</p>
-      <p class="small">校園事務處 敬上</p>
-    </div>
-
-    <button onclick="openStudents()">查看班級名單 🔍</button>
-    <button class="back" onclick="closeNotice()">返回郵件</button>
-  </div>
-
-  <div id="studentContent" class="panel hidden">
-    <h3>📚 三年二班・學生名單</h3>
-    <p class="small">本學期班級資料 · 共 23 個座號</p>
-
-    <div id="studentList"></div>
-
-    <div id="studentMessage" class="notice hidden"></div>
-
-    <button class="back" onclick="closeStudents()">返回公告</button>
-  </div>
-
-  <div class="panel" id="gameMessage">
-    你收到了一封新的郵件。
-  </div>
-
-</div>
+  <button class="back" onclick="showPanel('studentMessage')">返回資料頁面</button>
+</section>
 
 </div>
 
 <script>
-
 let startCount = 0;
 let foodCount = 0;
 let homeCount = 0;
+
+function showPanel(id) {
+  const panels = [
+    "home",
+    "mailList",
+    "mailContent",
+    "noticeContent",
+    "studentContent",
+    "studentMessage",
+    "historyContent"
+  ];
+
+  panels.forEach(panel => {
+    document.getElementById(panel).classList.add("hidden");
+  });
+
+  document.getElementById(id).classList.remove("hidden");
+}
 
 function startGame() {
   startCount++;
 
   if (startCount === 1) {
-    document.getElementById("homeMessage").innerText =
-      "準備好了嗎？♡";
+    alert("準備好了嗎？♡");
   } else if (startCount === 2) {
-    document.getElementById("homeMessage").innerText =
-      "再確認一次喔！";
+    alert("再確認一次喔！");
   } else {
-    document.getElementById("home").classList.add("hidden");
-    document.getElementById("game").classList.remove("hidden");
+    showPanel("mailList");
   }
 }
 
 function eatFood() {
-  foodCount++;
-
   const messages = [
-    "今天的點心真好吃！♡",
-    "咦？剛剛是不是有人動過餐具？",
-    "奇怪……怎麼多了一份？",
-    "今天的食物，好像不是原本的味道。",
-    "你還記得剛剛吃了什麼嗎？"
+    "今天的蛋糕很好吃！🍰",
+    "嗯？好像有人坐在旁邊……",
+    "剛才那個位置，是空的吧？",
+    "還是先不要想了。"
   ];
 
-  document.getElementById("homeMessage").innerText =
-    messages[(foodCount - 1) % messages.length];
+  document.getElementById("homeMessage").textContent =
+    messages[foodCount % messages.length];
+
+  foodCount++;
 }
 
 function goHome() {
-  homeCount++;
-
   const messages = [
-    "今天也辛苦了，準備回家吧。♡",
-    "咦？這條路好像走過了。",
-    "你確定這是回家的路嗎？",
-    "奇怪……門牌號碼不太對。",
-    "……你還是先回去吧。"
+    "今天也平安回家了！🏠",
+    "走廊的燈怎麼還亮著？",
+    "好像有人在後面叫你。",
+    "……應該是聽錯了。"
   ];
 
-  document.getElementById("homeMessage").innerText =
-    messages[(homeCount - 1) % messages.length];
+  document.getElementById("homeMessage").textContent =
+    messages[homeCount % messages.length];
+
+  homeCount++;
 }
 
 function openMail() {
-  hideAllPanels();
-  document.getElementById("mailContent").classList.remove("hidden");
-  document.getElementById("gameMessage").innerText = "郵件已開啟。";
-}
-
-function closeMail() {
-  hideAllPanels();
+  showPanel("mailContent");
 }
 
 function openNotice() {
-  hideAllPanels();
-  document.getElementById("noticeContent").classList.remove("hidden");
-  document.getElementById("gameMessage").innerText =
-    "你發現了一份新的公告。";
-}
-
-function closeNotice() {
-  hideAllPanels();
-  document.getElementById("mailContent").classList.remove("hidden");
+  showPanel("noticeContent");
 }
 
 function openStudents() {
-  hideAllPanels();
-  document.getElementById("studentContent").classList.remove("hidden");
-  document.getElementById("gameMessage").innerText =
-    "你正在查看班級名單。";
+  showPanel("studentContent");
 }
 
-function closeStudents() {
-  hideAllPanels();
-  document.getElementById("noticeContent").classList.remove("hidden");
-}
-
-function hideAllPanels() {
-  document.getElementById("mailContent").classList.add("hidden");
-  document.getElementById("noticeContent").classList.add("hidden");
-  document.getElementById("studentContent").classList.add("hidden");
-  document.getElementById("studentMessage").classList.add("hidden");
+function openHistory() {
+  showPanel("historyContent");
 }
 
 function buildStudents() {
   const list = document.getElementById("studentList");
+  const names = [
+    "林○○", "陳○○", "王○○", "張○○",
+    "林○○", "陳○○", "王○○", "張○○",
+    "林○○", "陳○○", "王○○", "張○○",
+    "林○○", "陳○○", "王○○", "張○○",
+    "林○○", "陳○○", "王○○", "張○○",
+    "林○○", "陳○○"
+  ];
+
+  list.innerHTML = "";
 
   for (let i = 1; i <= 23; i++) {
-    const item = document.createElement("div");
-    item.className = "student";
-
-    const button = document.createElement("button");
+    const seat = document.createElement("div");
+    seat.className = "student";
 
     if (i === 23) {
-      item.classList.add("missing");
-      button.innerText = "23　＿＿＿＿　（資料異常）";
-      button.onclick = showMissingStudent;
+      seat.classList.add("missing");
+      seat.innerHTML =
+        '<button onclick="openStudentMessage()">23 號｜資料異常</button>';
     } else {
-      button.innerText =
-        String(i).padStart(2, "0") + "　" +
-        ["林○○", "陳○○", "王○○", "張○○"][((i - 1) % 4)];
-      button.disabled = true;
+      seat.textContent = i + " 號｜" + names[i - 1];
     }
 
-    item.appendChild(button);
-    list.appendChild(item);
+    list.appendChild(seat);
   }
 }
 
-function showMissingStudent() {
-  const message = document.getElementById("studentMessage");
-
-  message.classList.remove("hidden");
-
-  message.innerHTML =
-    "<strong>資料讀取失敗。</strong>" +
-    "<p>座號：23</p>" +
-    "<p>姓名：無法取得</p>" +
-    "<p>狀態：資料不存在</p>" +
-    "<p class='strange'>備註：請勿查詢此座號。</p>";
+function openStudentMessage() {
+  showPanel("studentMessage");
 }
 
 buildStudents();
-
 </script>
 
 </body>
